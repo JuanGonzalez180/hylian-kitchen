@@ -1,0 +1,116 @@
+:root {
+  --hkc-cyan: #00d4ff;
+  --hkc-cyan-light: #b8f3ff;
+  --hkc-cyan-dim: #005f7a;
+  --hkc-bg: #0a0f1a;
+  --hkc-bg-mid: #0d1b2e;
+  --hkc-accent: #1a3a5c;
+  --hkc-gray: #4a6080;
+  --hkc-font: "Courier New", Consolas, monospace;
+  --hkc-danger: #ff4466;
+  --hkc-success: #44ff88;
+  --hkc-warning: #ffaa00;
+}
+
+body {
+  margin: 0;
+  background-color: var(--hkc-bg);
+  color: var(--hkc-cyan-light);
+  font-family: var(--hkc-font);
+  overflow-x: hidden;
+}
+
+@keyframes sheikah-pulse {
+  0% {
+    text-shadow: 0 0 5px var(--hkc-cyan);
+    opacity: 0.8;
+  }
+  50% {
+    text-shadow:
+      0 0 20px var(--hkc-cyan),
+      0 0 30px var(--hkc-cyan);
+    opacity: 1;
+  }
+  100% {
+    text-shadow: 0 0 5px var(--hkc-cyan);
+    opacity: 0.8;
+  }
+}
+
+@keyframes rune-appear {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes sheikah-glow {
+  0% {
+    box-shadow: 0 0 5px var(--hkc-cyan-dim);
+  }
+  50% {
+    box-shadow: 0 0 15px var(--hkc-cyan);
+  }
+  100% {
+    box-shadow: 0 0 5px var(--hkc-cyan-dim);
+  }
+}
+
+.sheikah-panel {
+  background: var(--hkc-bg-mid);
+  border: 1px solid var(--hkc-cyan-dim);
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.sheikah-panel::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: var(--hkc-cyan);
+  opacity: 0.2;
+  top: 0;
+  left: 0;
+  animation: scan-line 4s linear infinite;
+  pointer-events: none;
+}
+
+.sheikah-button {
+  background: transparent;
+  border: 1px solid var(--hkc-cyan);
+  color: var(--hkc-cyan);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.sheikah-button:hover:not(:disabled) {
+  background: var(--hkc-cyan);
+  color: var(--hkc-bg);
+  box-shadow: 0 0 10px var(--hkc-cyan);
+}
+
+.sheikah-button:disabled {
+  border-color: var(--hkc-gray);
+  color: var(--hkc-gray);
+  cursor: not-allowed;
+}

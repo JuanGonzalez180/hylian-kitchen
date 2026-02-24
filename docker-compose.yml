@@ -1,0 +1,57 @@
+services:
+  neo4j:
+    image: neo4j:5.18-community
+    container_name: hkc-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/hylian_password
+      - NEO4J_PLUGINS=["apoc"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "cypher-shell",
+          "-u",
+          "neo4j",
+          "-p",
+          "hylian_password",
+          "RETURN 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - neo4j_data:/data
+      - ./neo4j/seed:/var/lib/neo4j/import
+
+  backend:
+    build: ./backend
+    container_name: hkc-backend
+    ports:
+      - "8080:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - NEO4J_BOLT_URL=bolt://neo4j:7687
+      - NEO4J_USERNAME=neo4j
+      - NEO4J_PASSWORD=hylian_password
+      - CORS_ALLOWED_ORIGINS=http://localhost:3050
+    depends_on:
+      neo4j:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: hkc-frontend-final
+    ports:
+      - "3050:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8080
+
+volumes:
+  neo4j_data:
